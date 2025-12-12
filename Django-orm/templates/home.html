@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Upload Employee CSV</h2>
+
+    <input type="file" id="csvFile" accept=".csv">
+    <button id="uploadBtn">Upload</button>
+
+    <div id="result"></div>
+    <br><br><br>
+    <div class="col-lg-12">
+        <div class="row">
+            <div class="col-lg-6">
+                
+                <h2>Employeee List</h2>
+                {% if Emps %}
+                    {% for e in Emps %}
+                   
+                    <li>{{forloop.counter}} | {{e.name}} | {{e.email}} | {{e.salary}} | {{e.department}}</li>  <br>
+                   
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <h2>Departsments List</h2>
+
+                {% if Depts %}
+                    {% for d in Depts %}
+
+                    <li>{{forloop.counter}} {{d.name}} </li> 
+
+                    {% endfor %}
+                {% endif %}
+                <br><br><br>
+                <h3>Single filter</h3>
+                {% if filter1 %}
+                    {% for f in filter1 %}
+                        {{f.name}} {{f.department}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives all with Name Arjun</small>
+                <br><br>
+                <h3>Using Q filter using And Operation </h3>
+                {% if QfilterAnd %}
+                    {% for f in QfilterAnd %}
+                        {{f.name}} {{f.department}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>retrives only if name is Arjun and Departsment is Admin </small>
+                <br><br>
+                <h3>Using Q filter using OR Operation </h3>
+                {% if QfilterOr %}
+                    {% for f in QfilterOr %}
+                        {{f.name}} {{f.department}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>retrives only if name is Vihaan OR Departsment is IT </small>
+                <br><br>
+                <h3>Retriving Specific columns data as list</h3>
+                {% if Deptlist %}
+                    {% for depts in Deptlist %}
+                        {{depts}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>retrives all data in Columns 'Name' in Table Departsment </small>
+                <br><br>
+                <br>
+                <h1>Look-ups</h1>
+                <h3>Greater than Equal to operator</h3>
+                {% if SalGreatThanEqual70k %}
+                    {% for f in SalGreatThanEqual70k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary Greater than or equal to 70k </small>
+                <br><br>
+                <h3>Greater than operator</h3>
+                {% if SalGreatThan75k %}
+                    {% for f in SalGreatThan75k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary Greater than to 70k </small>
+                <br><br>
+                <h3>Lesser than or Equal operator</h3>
+                {% if SalLesserThanEqual20k %}
+                    {% for f in SalLesserThanEqual20k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary Lesser than equal to 20k </small>
+                <br><br>
+                <h3>Lesser than operator</h3>
+                {% if SalLesserThan20k %}
+                    {% for f in SalLesserThan20k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary Lesser than  20k </small>
+                <br><br>
+                <h3>Range Operator</h3>
+                {% if SalInRange65to70k %}
+                    {% for f in SalInRange65to70k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary in range of 65 to 70k </small>
+                
+                <br><br>
+                <h3>IN Operator</h3>
+                {% if Sal_IN_60_70k %}
+                    {% for f in Sal_IN_60_70k %}
+                        {{f.name}} {{f.department}} {{f.salary}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people who get salary IN  65k & 70k </small>
+                <br><br>
+                <h3>Starts with lookup</h3>
+                {% if Name_Starts_with %}
+                    {% for f in Name_Starts_with %}
+                        {{f.name}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people whose name Starts with 'S' </small>
+                <br><br>
+                <h3>Ends with lookup</h3>
+                {% if Name_Ends_with %}
+                    {% for f in Name_Ends_with %}
+                        {{f.name}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people whose name Ends with 'h' </small>
+                <br><br>
+                <h3>Contains Look up ( Case sensitive )</h3>
+                {% if Name_contains %}
+                    {% for f in Name_contains %}
+                        {{f.name}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people whose name Contains with 'ju' </small>
+                <br><br>
+                <h3>icontains Look up ( Converts everthing to lower and match )</h3>
+                {% if Name_icontains %}
+                    {% for f in Name_icontains %}
+                        {{f.name}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of people whose name iContains with 'DD' </small>
+                <br><br>
+                <hr>
+                <h1>Ordering (Asc and Desc)</h1>
+                <h3>Ascending order</h3>
+                {% if Name_Asc %}
+                    {% for d in Name_Asc %}
+                        {{d}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of departments in Ascending order </small>
+                <br><br>
+                <h3>Descending order</h3>
+                {% if Name_Dsc %}
+                    {% for d in Name_Dsc %}
+                        {{d}} <br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of departments in Descending order </small>
+                <br><br>
+                <h3>Ascending and Descending order</h3>
+                {% if Asc_Dsc_Emp_Name_Sal %}
+                    {% for d in Asc_Dsc_Emp_Name_Sal %}
+                        {{d.name}} {{d.salary}}<br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of Employees name in Ascending and Descending </small>
+                <br><br>
+                <hr>
+                <h1>Limiting</h1>
+                <h3>Limiting using slicing the first 3</h3>
+                {% if LimitingBySlicing %}
+                    {% for d in LimitingBySlicing %}
+                        {{d.name}} {{d.salary}}<br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of department but limiting by bringing from the 1 to 3 </small>
+                <br><br>
+                <h3>Limiting using slicing from 3 and bringing the rest</h3>
+                {% if LimitingBySlicingReverse %}
+                    {% for d in LimitingBySlicingReverse %}
+                        {{d.name}} {{d.salary}}<br>
+                    {% endfor %}
+                {% endif %}
+                <small>Retrives data of department but limiting by bringing data after the first 3rd  </small>
+                <br><br>
+                <h3>Using First</h3>
+                {% if LimitingByFirst %}
+                    
+                        {{LimitingByFirst.name}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of department but limiting Using .first() method </small>
+                <br><br>
+                <h3>Using Last</h3>
+                {% if LimitingByLast %}
+                    
+                        {{LimitingByLast.name}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of department but limiting Using .last() method </small>
+                <br><br>
+                <hr>
+                <h1>Count .count()</h1>
+                <h3>Count</h3>
+                {% if CountofDept %}
+                    
+                        {{CountofDept}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of department Count Using .count() method </small>
+                <br><br>
+                <h3>Count</h3>
+                {% if CountOf65kAboveSal %}
+                    
+                        {{CountOf65kAboveSal}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees count who gets more than 65k Using .count() method </small>
+                <br><br>
+                <hr>
+                <h1>Aggregate (Sum, Max, Min, Count, Avg)</h1>
+                <h3>Count</h3>
+                {% if CountEmpid %}
+                    
+                        {{CountEmpid.totalemp}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees count using Aggregate(variable = Count('dbcol')) method </small>
+                <br><br>
+                <h3>Sum</h3>
+                {% if TotalSal %}
+                    
+                        {{TotalSal.TotalSal}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees total salary(Sum) using Aggregate(variable = Count('dbcol')) method </small>
+                <br><br>
+                <h3>Average</h3>
+                {% if AverageCount %}
+                    
+                        {{AverageCount.AvgSalary}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees Salary Avg Using Aggregate(variable=Avg('dbcol')) method </small>
+                <br><br>
+                <h3>Max</h3>
+                {% if MaxSalary %}
+                    
+                        {{MaxSalary.MaxSal}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees Max salary using Aggregate(variable=Max('dbcol')) method </small>
+                <br><br>
+                <h3>Min</h3>
+                {% if MinSalary %}
+                    
+                        {{MinSalary.MinSal}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees Min salary using Aggregate(variable=Min('dbcol')) method </small>
+                <br><br>
+                <h3>Multiple Aggregate </h3>
+                {% if MultipleAggregate %}
+                    
+                        {{MultipleAggregate.SalAvg | floatformat:2 }} {{MultipleAggregate.SalMax}} {{MultipleAggregate.SalMin}} <br>
+                    
+                {% endif %}
+                <small>Retrives data of Employees Min salary using Aggregate(variable=Min('dbcol')) method </small>
+                <br><br>
+                <hr>
+                <h1>Annotate (Sum, Count, Avg)</h1>
+                <h3>Annotate Count</h3>
+                {% if DeptEmpCount %}
+
+                    {% for d in DeptEmpCount %}
+                    
+                        {{d.department}} - {{d.EmpByDept}} <br>
+
+                    {% endfor %}
+                    
+                {% endif %}
+                <small>Retrives data of Total Employees of each department using Annotate(variable=Min('dbcol')) method </small>
+                <br><br>
+                <h3>Annotate Sum</h3>
+                {% if SalaryByEachDept %}
+
+                    {% for d in SalaryByEachDept %}
+                    
+                        {{d.department}} - {{d.SalaryByEachDept}} <br>
+
+                    {% endfor %}
+                    
+                {% endif %}
+                <small>Retrives data of Total Employees of each department using Annotate(variable=Min('dbcol')) method </small>
+                <br><br>
+                <h3>Annotate Avg</h3>
+                {% if SalaryAvgByEachDept %}
+
+                    {% for d in SalaryAvgByEachDept %}
+                    
+                        {{d.department}} - {{d.SalaryAvgByEachDept | floatformat:2}} <br>
+
+                    {% endfor %}
+                    
+                {% endif %}
+                <small>Retrives data of Total Employees of each department using Annotate(variable=Min('dbcol')) method </small>
+                <br><br>
+                <h1>Case and When</h1>
+                <h3>Case, When and Value</h3>
+                {% if CaseAndWhen %}
+
+                    {% for d in CaseAndWhen %}
+
+                    {{d.name}} - {{d.salary}} - {{d.sal_level}} <br>
+
+                    {% endfor %}
+                    
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        $('#uploadBtn').click(function() {
+            let file = $('#csvFile')[0].files[0];
+            if (!file) {
+                alert("Please choose a CSV file first");
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append('file', file);
+
+            $.ajax({
+                url: '/upload/',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {'X-CSRFToken': '{{ csrf_token }}'},
+                success: function(response) {
+                    $('#result').html(`<p>${response.message}</p>`);
+                },
+                error: function() {
+                    $('#result').html("<p style='color:red'>Error uploading file</p>");
+                }
+            });
+        });
+    </script>
+
+{% endblock %}
